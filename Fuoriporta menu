@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Ristorante</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .menu-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #2c3e50;
+        }
+        .category {
+            margin: 20px 0;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #3498db;
+            transition: color 0.3s ease;
+        }
+        .category:hover {
+            color: #2980b9;
+        }
+        .sub-menu {
+            margin-left: 20px;
+            display: none;
+            font-size: 1.2em;
+            color: #7f8c8d;
+        }
+        .item {
+            margin: 5px 0;
+        }
+    </style>
+    <script>
+        function toggleMenu(menuId) {
+            const subMenu = document.getElementById(menuId);
+            if (subMenu.style.display === "none" || subMenu.style.display === "") {
+                subMenu.style.display = "block";
+            } else {
+                subMenu.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="menu-container">
+        <h1>🍽️ Menu Ristorante</h1>
+
+        <div class="category" onclick="toggleMenu('caffetteria')">☕ Caffetteria</div>
+        <div id="caffetteria" class="sub-menu">
+            <div class="item">- Caffè Espresso</div>
+            <div class="item">- Cappuccino</div>
+            <div class="item">- Macchiato</div>
+        </div>
+
+        <div class="category" onclick="toggleMenu('aperitivo')">🍸 Aperitivo</div>
+        <div id="aperitivo" class="sub-menu">
+            <div class="item">- Spritz</div>
+            <div class="item">- Negroni</div>
+            <div class="item">- Aperol</div>
+        </div>
+
+        <div class="category" onclick="toggleMenu('cena')">🍴 Cena</div>
+        <div id="cena" class="sub-menu">
+            <div class="category" onclick="toggleMenu('antipasti')">Antipasti</div>
+            <div id="antipasti" class="sub-menu">
+                <div class="item">- Bruschetta al pomodoro</div>
+                <div class="item">- Carpaccio di salmone</div>
+            </div>
+            <div class="category" onclick="toggleMenu('primi')">Primi</div>
+            <div id="primi" class="sub-menu">
+                <div class="item">- Spaghetti alla carbonara</div>
+                <div class="item">- Risotto ai funghi</div>
+            </div>
+            <div class="category" onclick="toggleMenu('secondi')">Secondi</div>
+            <div id="secondi" class="sub-menu">
+                <div class="item">- Filetto di manzo</div>
+                <div class="item">- Orata al forno</div>
+            </div>
+            <div class="category" onclick="toggleMenu('contorni')">Contorni</div>
+            <div id="contorni" class="sub-menu">
+                <div class="item">- Patate al forno</div>
+                <div class="item">- Verdure grigliate</div>
+            </div>
+            <div class="category" onclick="toggleMenu('dessert')">Dessert</div>
+            <div id="dessert" class="sub-menu">
+                <div class="item">- Tiramisù</div>
+                <div class="item">- Panna cotta</div>
+            </div>
+        </div>
+
+        <div class="category" onclick="toggleMenu('pizzeria')">🍕 Pizzeria</div>
+        <div id="pizzeria" class="sub-menu">
+            <div class="item">- Margherita</div>
+            <div class="item">- Quattro stagioni</div>
+            <div class="item">- Diavola</div>
+        </div>
+    </div>
+</body>
+</html>
